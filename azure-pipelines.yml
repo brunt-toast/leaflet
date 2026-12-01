@@ -1,0 +1,46 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  buildConfiguration: 'Release'
+
+jobs:
+- job: Test
+  displayName: 'Run Tests'
+  steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: 'latest'
+    - script: |
+        for /r %%f in (*.Tests.csproj) do dotnet test "%%f" --configuration $(buildConfiguration) --no-build --verbosity normal
+      displayName: 'Run .NET Tests'
+
+- job: Benchmark
+  displayName: 'Run Benchmarks'
+  steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: 'latest'
+    - script: |
+        for /r %%f in (*.Benchmarks.csproj) do dotnet run --project "%%f" -- --filter "*"
+      displayName: 'Run .NET Benchmarks'
+
+- job: Publish
+  displayName: 'Build and Publish Artifacts'
+  steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: 'latest'
+    - script: dotnet build src/SampleApp.UI/SampleApp.UI.csproj --configuration $(buildConfiguration)
+      displayName: 'Build SampleApp.UI'
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: 'src/SampleApp.UI/bin/$(buildConfiguration)/net*'
+        ArtifactName: 'SampleApp.UI'
+        publishLocation: 'Container'

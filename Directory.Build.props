@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.2.0</Version>
+    <WarningsAsErrors>
+      <!-- Logging parameter count mismatch. We don't want logging to fail silently in this case,
+      but we also don't want it to crash the program. -->
+      CA2017
+
+      <!-- Razor element looks like a markup component, but couldn't be resolved. This prevents missing components due to missing using directives, especially after merges. -->
+      RZ10012
+
+      <!-- Switch is not exhaustive. This ensures the benefit of switching on a union type. -->
+      CS8509
+    </WarningsAsErrors>
+    <NoWarn>
+      <!-- Using primary constructors. This prevents us from distinguishing between references to class and references to the constructor,
+      and causes confusion between primary constructor parameters and method parameters / local variables. -->
+      IDE0290
+    </NoWarn>
+  </PropertyGroup>
+</Project>

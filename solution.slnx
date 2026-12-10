@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Test/">
     <Project Path="test/ApiTests/ApiTests.csproj" />
+    <Project Path="test/LibClientTests/LibClientTests.csproj" />
   </Folder>
   <Project Path="src/Api/Api.csproj" Id="e992449d-5c54-41e0-b7e9-721e649777c7" />
   <Project Path="src/Core/Core.csproj" Id="54b6d089-b57e-4f9c-a5b2-58c849e6fa92" />

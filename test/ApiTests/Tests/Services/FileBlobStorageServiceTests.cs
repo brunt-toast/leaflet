@@ -4,7 +4,7 @@ using Api.Services;
 using ApiTests.DataSources.Services.FileBlobStorageServiceTests;
 using ApiTests.Fakes;
 
-namespace ApiTests.Services;
+namespace ApiTests.Tests.Services;
 
 [TestClass]
 public sealed class FileBlobStorageServiceTests

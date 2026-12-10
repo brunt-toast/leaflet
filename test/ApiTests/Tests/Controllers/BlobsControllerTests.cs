@@ -7,7 +7,7 @@ using ApiTests.Fakes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ApiTests.Controllers;
+namespace ApiTests.Tests.Controllers;
 
 [TestClass]
 public sealed class BlobsControllerTests

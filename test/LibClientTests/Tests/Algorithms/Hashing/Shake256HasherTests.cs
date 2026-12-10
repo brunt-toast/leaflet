@@ -1,7 +1,7 @@
 using LibClient.Algorithms.Hashing;
 using LibClientTests.DataSources.Algorithms;
 
-namespace LibClientTests.Algorithms;
+namespace LibClientTests.Tests.Algorithms.Hashing;
 
 [TestClass]
 public sealed class Shake256HasherTests

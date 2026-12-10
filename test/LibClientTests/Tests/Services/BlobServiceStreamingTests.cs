@@ -7,7 +7,7 @@ using LibClientTests.Fakes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace LibClientTests.Services;
+namespace LibClientTests.Tests.Services;
 
 [TestClass]
 public sealed class BlobServiceStreamingTests

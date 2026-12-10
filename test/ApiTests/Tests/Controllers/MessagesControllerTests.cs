@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace ApiTests.Controllers;
+namespace ApiTests.Tests.Controllers;
 
 [TestClass]
 public sealed class MessagesControllerTests

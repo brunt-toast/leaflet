@@ -6,7 +6,7 @@ using LibClient.Configuration;
 using LibClient.Services;
 using LibClientTests.Fakes;
 
-namespace LibClientTests.Services;
+namespace LibClientTests.Tests.Services;
 
 [TestClass]
 public sealed class BlobServiceTests

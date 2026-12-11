@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Api.Entities;
 
 [Table("Message")]
-internal sealed class MessageEntity
+public sealed class MessageEntity
 {
     [Key] public Guid Id { get; init; } = Guid.CreateVersion7();
     [MinLength(7219)] public byte[] Data { get; init; } = [];

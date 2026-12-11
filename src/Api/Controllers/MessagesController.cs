@@ -8,7 +8,7 @@ namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-internal sealed class MessagesController : ControllerBase
+public sealed class MessagesController : ControllerBase
 {
     private readonly ApiContext _dbContext;
 

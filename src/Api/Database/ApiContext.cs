@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api.Database;
 
-internal sealed class ApiContext : DbContext
+public sealed class ApiContext : DbContext
 {
     public ApiContext(DbContextOptions<ApiContext> options) : base(options)
     {

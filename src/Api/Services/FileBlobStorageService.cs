@@ -79,7 +79,7 @@ internal sealed class FileBlobStorageService : IBlobStorageService
     }
 }
 
-internal interface IBlobStorageService
+public interface IBlobStorageService
 {
     Task UploadAsync(string key, Stream stream);
     Task<Stream?> DownloadAsync(string key);

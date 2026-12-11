@@ -6,7 +6,7 @@ namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-internal sealed class BlobsController : ControllerBase
+public sealed class BlobsController : ControllerBase
 {
     private const int HashSize = 64;
 

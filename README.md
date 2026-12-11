@@ -1,28 +1,34 @@
-# PROJECTNAME/REPOSITORYNAME
+# brunt-toast/leaflet
 
 ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white)
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ... - Consider more [shields](https://github.com/Ileriayo/markdown-badges) to indicate tech stack at a glance.
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
+![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white)
+![macOS](https://img.shields.io/badge/mac%20os-%23000000.svg?style=for-the-badge&logo=macos&logoColor=F0F0F0&logoSize=auto)
+![Linux](https://img.shields.io/badge/Linux-%23FCC624.svg?style=for-the-badge&logo=linux&logoColor=black)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 
-Opening remarks about the repository.
+Privacy-always messaging, architecturally incompatible with corporate-interest enshittification.
 
 ## 📋 Prerequisites
 
-Remarks on any requirements for this project, and how to install or configure them.
+To get started, you'll need the .NET 6 SDK or higher. Run [script/dotnet-install.ps1](./script/dotnet-install.ps1) (Windows) or [script/dotnet-install.sh](./script/dotnet-install.sh) (MacOS, Linux) to get started.
 
 ## 🚀 Get started
 
 * Get hooks using `git config core.hooksPath '$GIT_DIR/../hooks'`
 * Restore tools using `dotnet tool restore`
 
-Remarks on how to get started with the repository, e.g. key and core code to look into.
+For API development, start with `src/Api/Controllers` to discover core features.
+
+For client development, reference `src/LibClient` and check out its public API surface.
 
 ## ▶️ Run
 
-Remarks on how to run the software, such as which item to set as the startup project or which solution launch profile to use.
+To run in development, use `dotnet run src/Api`.
 
 ## 🧪 Test
 
-Remarks on how to test the software.
+To run all tests, use `dotnet test`.
 
 ### 📊 Coverage
 
@@ -32,16 +38,16 @@ To render the coverage report, use `dotnet reportgenerator -reports:"**/coverage
 
 ### 📈 Benchmarks
 
-Remarks on how to benchmark the software.
+No benchmarks exist for this project yet.
 
 ## 🛳️ Deploy
 
-Remarks on how to deploy the software, including delivery mechanisms, and who should be informed of new releases and how.
+To deploy, use `docker compose up`.
 
 ## ⚖️ Licensing
 
-License identifier and terms, or link to terms.
+This project is released under the GNU General Public License v3.0 (GPL3).
 
-Additional remarks about included software and relevant licensing notices.
+No third party notices are known to apply.
 
 For more information, see [LICENSE.md](./LICENSE.md).

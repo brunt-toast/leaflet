@@ -1,3 +1,4 @@
+using Api.Database;
 using Api.Ioc;
 
 namespace Api;
@@ -10,6 +11,11 @@ internal class Program
         ApiServiceRegistrar.RegisterServices(builder);
 
         WebApplication app = builder.Build();
+
+        using (IServiceScope scope = app.Services.CreateScope())
+        {
+            scope.ServiceProvider.GetRequiredService<ApiContext>().Database.EnsureCreated();
+        }
 
         if (app.Environment.IsDevelopment())
         {

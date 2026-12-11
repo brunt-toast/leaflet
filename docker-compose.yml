@@ -1,1 +1,15 @@
-# Nothing here yet
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/Api/Dockerfile
+    ports:
+      - "1347:1347"
+    environment:
+      ConnectionStrings__ApiContext: "Data Source=/data/api.db"
+      FileBlobStorage__BlobStorageRoot: "/data/blobs"
+    volumes:
+      - api-data:/data
+
+volumes:
+  api-data:

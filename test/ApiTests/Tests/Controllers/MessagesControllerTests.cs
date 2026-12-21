@@ -2,6 +2,7 @@ using Api.Controllers;
 using Api.Database;
 using Api.Entities;
 using ApiTests.DataSources.Controllers.MessagesControllerTests;
+using CommunityToolkit.Mvvm.Messaging;
 using Core.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
@@ -26,7 +27,7 @@ public sealed class MessagesControllerTests
         _connection.Open();
         _dbContext = CreateContext();
         _dbContext.Database.EnsureCreated();
-        _controller = new MessagesController(_dbContext);
+        _controller = new MessagesController(_dbContext, new WeakReferenceMessenger());
     }
 
     [TestCleanup]

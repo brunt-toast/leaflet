@@ -1,5 +1,7 @@
 using Api.Database;
 using Api.Entities;
+using Api.Messages;
+using CommunityToolkit.Mvvm.Messaging;
 using Core.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -11,10 +13,12 @@ namespace Api.Controllers;
 public sealed class MessagesController : ControllerBase
 {
     private readonly ApiContext _dbContext;
+    private readonly IMessenger _messenger;
 
-    public MessagesController(ApiContext dbContext)
+    public MessagesController(ApiContext dbContext, IMessenger messenger)
     {
         _dbContext = dbContext;
+        _messenger = messenger;
     }
 
     [HttpGet]
@@ -50,6 +54,9 @@ public sealed class MessagesController : ControllerBase
 
         await _dbContext.SaveChangesAsync();
         await trans.CommitAsync();
+
+        _messenger.Send(new MessagePostedMessage { Dto = dto }, Convert.ToBase64String(dto.Channel));
+
         return Created();
     }
 }

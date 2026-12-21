@@ -15,6 +15,7 @@ internal static class LibClientServiceRegistrar
 
         builder.Services.AddSingleton<IStreamEncryptor, Aes256SivStreamEncryptor>();
         builder.Services.AddSingleton<BouncyCastleShake256Hasher>();
+        builder.Services.AddSingleton<INotificationService, NotificationService>();
 
         builder.Services.AddHttpClient<IMessageService, MessageService>();
         builder.Services.AddHttpClient<IBlobService, BlobService>();

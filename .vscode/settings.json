@@ -22,5 +22,6 @@
         "*.csproj": "${capture}.csproj.User",
         "*.resx": "${capture}.*.resx",
         "appsettings.json": "appsettings.*.json"
-    }
+    },
+    "dotnet.defaultSolution": "solution.slnx"
 }
